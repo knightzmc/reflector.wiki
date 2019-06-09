@@ -34,7 +34,7 @@ public class Functionality {
 }
 ```
 
-A few things can be noted from this. Firstly, to get the property value, Reflector calls getName(), NOT the field value of name. Next, look at `structure.searchProperties().byName("Name")`. Note that we use "Name" instead of the field name "name". This is a side effect of `NameDecider`, which transforms a field name into a user-friendly name. For example, "name" becomes "Name", "firstName" becomes "First Name", etc. This doesn't have to be the case, so let's customise Reflector! 
+A few things can be noted from this. Firstly, to get the property value, Reflector calls the Lombok generated `getName()`, NOT the field value of name. Next, look at `structure.searchProperties().byName("Name")`. Note that we use "Name" instead of the field name "name". This is a side effect of `NameDecider`, which transforms a field name into a user-friendly name. For example, "name" becomes "Name", "firstName" becomes "First Name", etc. This doesn't have to be the case, so let's customise Reflector! 
 To do this, we use the `Options` class, which, fairly self-explanatively, defines various options for Reflector. We have a handy builder class for this, as all of `Options`' fields are final. 
 
 Let's create a new `OptionsBuilder`
